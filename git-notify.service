@@ -1,0 +1,21 @@
+[Unit]
+Description=Git-Notify — Webhook relay (GitHub/Gitea → Discord)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/git-notify
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/git-notify/.env
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/git-notify
+
+[Install]
+WantedBy=multi-user.target

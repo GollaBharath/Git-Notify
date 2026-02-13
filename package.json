@@ -1,0 +1,22 @@
+{
+    "name": "git-notify",
+    "version": "1.0.0",
+    "description": "Webhook relay service — receives GitHub/Gitea push events and pings your Discord channel",
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js"
+    },
+    "keywords": [
+        "webhook",
+        "github",
+        "gitea",
+        "discord",
+        "notifications"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.21.0",
+        "dotenv": "^16.4.0"
+    }
+}
